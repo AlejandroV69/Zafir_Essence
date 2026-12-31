@@ -1,0 +1,94 @@
+.hero {
+  min-height: calc(100svh - 76px);
+  display: grid;
+  place-items: center;
+  padding-block: var(--space-8);
+  text-align: center;
+  border-bottom: 1px solid var(--linea);
+  /* Luz radial azul zafiro + toque dorado sutil, como terciopelo iluminado */
+  background:
+    radial-gradient(circle at 50% 25%, rgb(18 38 110 / 0.55), transparent 60%),
+    radial-gradient(circle at 50% 80%, rgb(201 169 110 / 0.08), transparent 50%);
+}
+
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hero__emblem {
+  width: 56px;
+  height: 56px;
+  color: var(--oro);
+}
+
+.hero__title {
+  font-size: var(--text-hero);
+  max-width: 14ch;
+}
+
+.hero__title em {
+  color: var(--oro);
+  font-style: italic;
+}
+
+.hero__subtitle {
+  max-width: 48ch;
+  color: var(--crema-suave);
+}
+
+.hero__actions {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-1);
+}
+
+.btn-primary {
+  padding: 0.9rem 2rem;
+  background: var(--oro);
+  color: var(--zafiro-950);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.btn-primary:hover {
+  background: var(--oro-claro);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  padding: 0.9rem 2rem;
+  border: 1px solid var(--linea);
+  color: var(--crema);
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.btn-ghost:hover {
+  border-color: var(--oro);
+  color: var(--oro);
+}
+
+.hero__pillars {
+  list-style: none;
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--linea);
+  font-size: var(--text-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+}

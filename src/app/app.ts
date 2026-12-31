@@ -4,11 +4,12 @@ import { inject } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { PerfumeService } from './services/perfume.services';
 import { Header } from './components/header/header';
+import { HeroComponent } from './components/hero/hero';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DecimalPipe, Header],
+  imports: [RouterOutlet, DecimalPipe, Header, HeroComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
