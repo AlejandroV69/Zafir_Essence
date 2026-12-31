@@ -81,3 +81,24 @@
   border-color: var(--oro);
   color: var(--oro);
 }
+
+@media (max-width: 768px) {
+  .header__nav {
+    display: none;                      /* oculta los links en móvil para dar aire */
+  }
+
+  .header__inner {
+    grid-template-columns: auto 1fr;    /* logo a la izquierda, botones a la derecha */
+    gap: var(--space-2);
+  }
+
+  .header__brand {
+    align-items: flex-start;
+  }
+
+  .price-toggle,
+  .cart-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 0.65rem;
+  }
+}

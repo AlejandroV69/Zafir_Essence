@@ -1,6 +1,6 @@
 <article class="card">
   <!-- Zona visual de la botella + pirámide olfativa al pasar el mouse -->
-  <div class="card__media">
+  <div class="card__media" (click)="verNotas.set(!verNotas())">
     @if (perfume().imagen) {
       <img [src]="perfume().imagen" [alt]="perfume().nombre" class="card__img" />
     } @else {
@@ -11,7 +11,7 @@
     }
 
     <!-- Pirámide olfativa (aparece en hover) -->
-    <div class="card__notes">
+    <div class="card__notes" [class.is-open]="verNotas()">
       <p class="label">Pirámide olfativa</p>
       <dl>
         <dt>Salida</dt>

@@ -1,4 +1,4 @@
-import { Component, inject, input } from "@angular/core";
+import { Component, inject, input, signal } from "@angular/core";
 import { DecimalPipe } from "@angular/common";
 import { Perfume } from '../../models/perfume.model';
 import { PerfumeService } from "../../services/perfume.services";
@@ -15,4 +15,5 @@ export class PerfumeCard {
     readonly perfume = input.required<Perfume>();
     protected readonly perfumeService = inject(PerfumeService);
     protected readonly cartService = inject(CartService); 
+    readonly verNotas = signal(false);
 }

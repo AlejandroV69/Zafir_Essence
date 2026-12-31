@@ -136,3 +136,8 @@
   background: var(--oro);
   color: var(--zafiro-950);
 }
+
+.card:hover .card__notes,
+.card__notes.is-open {
+  opacity: 1;
+}

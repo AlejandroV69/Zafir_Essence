@@ -1,0 +1,48 @@
+.footer {
+  border-top: 1px solid var(--linea);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-4);
+  background: var(--zafiro-900);
+}
+
+.footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--linea);
+}
+
+.footer__name {
+  font-size: 2.2rem;
+  color: var(--oro);
+}
+
+.footer__tagline {
+  margin-top: var(--space-2);
+  color: var(--crema-suave);
+  font-size: 0.9rem;
+}
+
+.footer__links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.footer__links a {
+  color: var(--crema-suave);
+  font-size: 0.9rem;
+  transition: color 0.2s var(--ease);
+}
+
+.footer__links a:hover {
+  color: var(--oro);
+}
+
+.footer__bottom {
+  padding-top: var(--space-3);
+  font-size: 0.8rem;
+  color: var(--crema-suave);
+}
