@@ -1,6 +1,6 @@
 export type Ocasion = 'dia' | 'noche' | 'versatil';
-export type FamiliaOlfativa = 'dulce' | 'amaderado' | 'freco' | 'oud' | 'especiado';
-
+export type FamiliaOlfativa = 'dulce' | 'amaderado' | 'fresco' | 'oud' | 'especiado' | 'floral' | 'frutal';
+export type Genero = 'hombre' | 'mujer' | 'unisex';
 export interface Perfume {
     
     id: string,
@@ -10,6 +10,7 @@ export interface Perfume {
     ml: number,
     familia: FamiliaOlfativa,
     ocasion: Ocasion,
+    genero: Genero,
     notas: {
         salida: string [];
         corazon: string[];
