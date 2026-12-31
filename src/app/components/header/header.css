@@ -66,4 +66,18 @@
 .price-toggle:hover {
   background: var(--oro);
   color: var(--zafiro-950);
-}       
+}      
+
+.cart-btn {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--linea);
+  font-size: var(--text-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--crema);
+  transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+.cart-btn:hover {
+  border-color: var(--oro);
+  color: var(--oro);
+}

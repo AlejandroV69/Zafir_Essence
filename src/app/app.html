@@ -1,30 +1,4 @@
 <app-header />
 <app-hero />
- <app-catalog />
-<main class="container">
-  <p class="label">
-    Zafer Essence · Catálogo
-  </p>
-
-  <button (click)="perfumeService.cambiarModoPrecio()">
-    Modo actual: {{perfumeService.modoPrecio()}} (clic para cambiar)
-  </button>
-
-  <section class="grid">
-    @for (perfume of perfumeService.perfumes(); track perfume.id){
-      <article class="card">
-        <span class="label">
-          {{ perfume.casa }} · {{perfume.genero}}
-        </span>
-        <h2>
-          {{perfume.nombre}}
-        </h2>
-        <p>
-          ${{perfumeService.obtenerPrecio(perfume) | number: '1.2-2'}}
-        </p>
-      </article>
-    }
-
-
-  </section>
-</main>
+<app-catalog />
+<app-cart-drawer />

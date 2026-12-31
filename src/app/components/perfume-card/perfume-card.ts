@@ -2,6 +2,7 @@ import { Component, inject, input } from "@angular/core";
 import { DecimalPipe } from "@angular/common";
 import { Perfume } from '../../models/perfume.model';
 import { PerfumeService } from "../../services/perfume.services";
+import { CartService } from '../../services/cart.services';
 
 @Component({
     selector: 'app-perfume-card',
@@ -13,4 +14,5 @@ export class PerfumeCard {
 
     readonly perfume = input.required<Perfume>();
     protected readonly perfumeService = inject(PerfumeService);
+    protected readonly cartService = inject(CartService); 
 }

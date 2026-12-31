@@ -1,0 +1,52 @@
+@if (cartService.abierto()) {
+  <div class="overlay" (click)="cartService.togglePanel()"></div>
+
+  <aside class="drawer">
+    <header class="drawer__head">
+      <div>
+        <p class="label">Tu selección</p>
+        <h2 class="display drawer__title">Bolsa de pedido</h2>
+      </div>
+      <button class="drawer__close" (click)="cartService.togglePanel()">✕</button>
+    </header>
+
+    <div class="drawer__list">
+      @for (item of cartService.items(); track item.perfume.id) {
+        <div class="drawer__item">
+          <div>
+            <p class="label">{{ item.perfume.casa }}</p>
+            <p class="drawer__name">{{ item.perfume.nombre }} × {{ item.cantidad }}</p>
+            <p class="drawer__price">
+              ${{ perfumeService.obtenerPrecio(item.perfume) * item.cantidad | number: '1.2-2' }}
+            </p>
+          </div>
+          <button class="drawer__remove" (click)="cartService.quitar(item.perfume.id)">
+            Quitar
+          </button>
+        </div>
+      } @empty {
+        <p class="drawer__empty">Tu bolsa está vacía. Agrega una fragancia del catálogo.</p>
+      }
+    </div>
+
+    @if (cartService.items().length > 0) {
+      <footer class="drawer__foot">
+        <div class="drawer__total">
+          <span class="label">
+            Total ({{ perfumeService.modoPrecio() === 'bcv' ? 'BCV' : 'Divisa' }})
+          </span>
+          <strong class="display">${{ cartService.totalPrecio() | number: '1.2-2' }}</strong>
+        </div>
+
+        <a
+          class="drawer__cta"
+          [href]="cartService.generarUrlWhatsApp(telefonoWhatsApp)"
+          target="_blank"
+          rel="noopener"
+        >
+          Enviar pedido por WhatsApp
+        </a>
+      </footer>
+    }
+  </aside>
+}

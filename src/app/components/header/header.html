@@ -22,6 +22,10 @@
           USD · BCV
         }
       </button>
+
+      <button class="cart-btn" (click)="cartService.togglePanel()">
+        bolsa ({{cartService.totalItems()}})
+      </button>
     </div>
   </div>
 </header>

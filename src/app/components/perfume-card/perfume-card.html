@@ -35,7 +35,7 @@
         ${{ perfumeService.obtenerPrecio(perfume()) | number: '1.2-2' }}
         <small>{{ perfumeService.modoPrecio() === 'bcv' ? 'BCV' : 'Divisa' }}</small>
       </span>
-      <button class="card__btn">Pedir</button>
+      <button class="card__btn" (click)="cartService.agregar(perfume())">Pedir</button>
     </div>
   </div>
 </article>
