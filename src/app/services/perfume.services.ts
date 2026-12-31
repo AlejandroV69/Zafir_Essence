@@ -13,13 +13,18 @@ export class PerfumeService {
     private readonly ajusteBcv = 1.20;
 
     cambiarModoPrecio(): void {
-         this.modoPrecio.update((actual)) => (actual === 'divisa' ? 'bcv': 'divisa'));
+         if(this.modoPrecio()=== 'divisa'){
+            this.modoPrecio.set('bcv');
+         }
+         else {
+            this.modoPrecio.set('divisa');
+         }
     }
 
-    obterPrecio(perfume:Perfume): number {
-        if(this.modoPrecio()==='bcv'){
-            
+    obtenerPrecio(perfume:Perfume): number {
+        if(this.modoPrecio()=== 'bcv'){
+            return perfume.precioUsd * this.ajusteBcv;
         }
+        return perfume.precioUsd;
     }
-   
 }

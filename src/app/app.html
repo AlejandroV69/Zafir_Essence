@@ -1,18 +1,28 @@
-<!-- Página de prueba de la Fase 1: solo para ver los tokens funcionando -->
-<main class="container demo">
-  <p class="label">Fase 1 · Design tokens</p>
-  <h1 class="display demo__title">Esencias que <em>se quedan.</em></h1>
-  <p class="demo__text">
-    Perfumería árabe original en botella sellada. Entregas en Guatire, Guarenas y Caracas.
+<app-header />
+<main class="container">
+  <p class="label">
+    Zafer Essence · Catálogo
   </p>
 
-  <div class="swatches">
-    <span style="background: var(--zafiro-950)">950</span>
-    <span style="background: var(--zafiro-900)">900</span>
-    <span style="background: var(--zafiro-800)">800</span>
-    <span style="background: var(--oro); color: var(--zafiro-950)">oro</span>
-    <span style="background: var(--crema); color: var(--zafiro-950)">crema</span>
-  </div>
-</main>
+  <button (click)="perfumeService.cambiarModoPrecio()">
+    Modo actual: {{perfumeService.modoPrecio()}} (clic para cambiar)
+  </button>
 
-<router-outlet />
+  <section class="grid">
+    @for (perfume of perfumeService.perfumes(); track perfume.id){
+      <article class="card">
+        <span class="label">
+          {{ perfume.casa }} · {{perfume.genero}}
+        </span>
+        <h2>
+          {{perfume.nombre}}
+        </h2>
+        <p>
+          ${{perfumeService.obtenerPrecio(perfume) | number: '1.2-2'}}
+        </p>
+      </article>
+    }
+
+
+  </section>
+</main>

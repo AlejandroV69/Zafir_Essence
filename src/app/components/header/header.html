@@ -1,0 +1,27 @@
+<header class="header">
+  <div class="container header__inner">
+    <!-- Columna 1: navegación -->
+    <nav class="header__nav">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#entregas">Entregas</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- Columna 2: marca (ZAFIR y ESSENCE juntos dentro del mismo enlace) -->
+    <a href="#" class="header__brand">
+      <span class="header__brand-name">Zafir</span>
+      <span class="header__brand-sub">Essence</span>
+    </a>
+
+    <!-- Columna 3: botón Divisa / BCV usando @if / @else -->
+    <div class="header__actions">
+      <button class="price-toggle" (click)="perfumeService.cambiarModoPrecio()">
+        @if (perfumeService.modoPrecio() === 'divisa') {
+          USD · Divisa
+        } @else {
+          USD · BCV
+        }
+      </button>
+    </div>
+  </div>
+</header>
