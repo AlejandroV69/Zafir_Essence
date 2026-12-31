@@ -1,0 +1,78 @@
+.catalog {
+  padding-block: var(--space-12);
+}
+
+.catalog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.catalog__title {
+  font-size: var(--text-h2);
+  margin-top: 0.35rem;
+}
+
+.catalog__count {
+  font-size: var(--text-label);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+}
+
+.catalog__filters {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--linea);
+  border-bottom: 1px solid var(--linea);
+  margin-bottom: var(--space-6);
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 0.45rem 0.95rem;
+  border: 1px solid var(--linea);
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--crema-suave);
+  transition: all 0.2s var(--ease);
+}
+
+.filter-pill:hover {
+  border-color: var(--oro);
+  color: var(--crema);
+}
+
+.filter-pill.is-active {
+  background: var(--oro);
+  border-color: var(--oro);
+  color: var(--zafiro-950);
+  font-weight: 600;
+}
+
+/* Grilla responsive automática sin media queries */
+.catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.catalog__empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--space-8);
+  color: var(--crema-suave);
+  border: 1px dashed var(--linea);
+}

@@ -5,11 +5,12 @@ import { DecimalPipe } from '@angular/common';
 import { PerfumeService } from './services/perfume.services';
 import { Header } from './components/header/header';
 import { HeroComponent } from './components/hero/hero';
+import { Catalog } from './components/catalog/catalog';
 
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, DecimalPipe, Header, HeroComponent],
+  imports: [RouterOutlet, DecimalPipe, Header, HeroComponent, Catalog],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

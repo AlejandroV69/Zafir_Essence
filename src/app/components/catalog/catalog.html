@@ -1,0 +1,47 @@
+<section id="catalogo" class="container catalog">
+  <header class="catalog__head">
+    <div>
+      <p class="label">Colección actual</p>
+      <h2 class="display catalog__title">Catálogo de Botellas Selladas</h2>
+    </div>
+    <span class="catalog__count">{{ perfumesFiltrados().length }} fragancias</span>
+  </header>
+
+  <!-- Barra de filtros -->
+  <div class="catalog__filters">
+    <div class="filter-group">
+      @for (genero of generos; track genero) {
+        <button
+          class="filter-pill"
+          [class.is-active]="generoActivo() === genero"
+          (click)="generoActivo.set(genero)"
+        >
+          {{ genero }}
+        </button>
+      }
+    </div>
+
+    <div class="filter-group">
+      @for (casa of casas(); track casa) {
+        <button
+          class="filter-pill"
+          [class.is-active]="casaActiva() === casa"
+          (click)="casaActiva.set(casa)"
+        >
+          {{ casa }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- Grilla de tarjetas -->
+  <div class="catalog__grid">
+    @for (perfume of perfumesFiltrados(); track perfume.id) {
+      <app-perfume-card [perfume]="perfume" />
+    } @empty {
+      <p class="catalog__empty">
+        No hay fragancias con esa combinación de filtros. Prueba cambiando la casa o el género.
+      </p>
+    }
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<article class="card">
+  <!-- Zona visual de la botella + pirámide olfativa al pasar el mouse -->
+  <div class="card__media">
+    @if (perfume().imagen) {
+      <img [src]="perfume().imagen" [alt]="perfume().nombre" class="card__img" />
+    } @else {
+      <div class="card__placeholder">
+        <span class="card__placeholder-casa">{{ perfume().casa }}</span>
+        <span class="card__placeholder-ml">{{ perfume().ml }} ml · Sellada</span>
+      </div>
+    }
+
+    <!-- Pirámide olfativa (aparece en hover) -->
+    <div class="card__notes">
+      <p class="label">Pirámide olfativa</p>
+      <dl>
+        <dt>Salida</dt>
+        <dd>{{ perfume().notas.salida.join(' · ') }}</dd>
+        <dt>Corazón</dt>
+        <dd>{{ perfume().notas.corazon.join(' · ') }}</dd>
+        <dt>Fondo</dt>
+        <dd>{{ perfume().notas.fondo.join(' · ') }}</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Info del perfume -->
+  <div class="card__body">
+    <span class="label">{{ perfume().casa }} · {{ perfume().genero }}</span>
+    <h3 class="display card__title">{{ perfume().nombre }}</h3>
+    <p class="card__meta">{{ perfume().familia }} · {{ perfume().ocasion }}</p>
+
+    <div class="card__footer">
+      <span class="card__price">
+        ${{ perfumeService.obtenerPrecio(perfume()) | number: '1.2-2' }}
+        <small>{{ perfumeService.modoPrecio() === 'bcv' ? 'BCV' : 'Divisa' }}</small>
+      </span>
+      <button class="card__btn">Pedir</button>
+    </div>
+  </div>
+</article>
