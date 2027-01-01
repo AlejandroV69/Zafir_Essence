@@ -2,7 +2,7 @@
   <!-- Zona visual de la botella + pirámide olfativa al pasar el mouse -->
   <div class="card__media" (click)="verNotas.set(!verNotas())">
     @if (perfume().imagen) {
-      <img [src]="perfume().imagen" [alt]="perfume().nombre" class="card__img" />
+      <img [src]="perfume().imagen" [alt]="perfume().nombre" class="card__img" loading="lazy" />
     } @else {
       <div class="card__placeholder">
         <span class="card__placeholder-casa">{{ perfume().casa }}</span>

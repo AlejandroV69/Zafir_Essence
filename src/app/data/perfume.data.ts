@@ -15,7 +15,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Lavanda', 'Salvia', 'Bayas de enebro'],
       fondo: ['Haba tonka', 'Madera de ámbar', 'Cedro'],
     },
-    imagen: '',
+    imagen: 'images/fakhar-black.jpeg',
     disponible: true,
   },
   {
@@ -32,7 +32,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Abedul', 'Jazmín', 'Rosa'],
       fondo: ['Almizcle', 'Ámbar gris', 'Pachulí'],
     },
-    imagen: '',
+    imagen: 'images/club-de-nuit.jpeg',
     disponible: true,
   },
   {
@@ -49,7 +49,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Menta', 'Lavanda'],
       fondo: ['Ambroxan', 'Pachulí', 'Ciprés'],
     },
-    imagen: '',
+    imagen: 'images/odyssey-aqua.jpeg',
     disponible: true,
   },
   {
@@ -66,7 +66,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Caramelo', 'Haba tonka', 'Tagetes'],
       fondo: ['Ambroxan', 'Cedro', 'Vetiver'],
     },
-    imagen: '',
+    imagen: 'images/odyssey-mandarina-sky.jpeg',
     disponible: true,
   },
   {
@@ -83,7 +83,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Pachulí', 'Café', 'Iris'],
       fondo: ['Vainilla', 'Ámbar', 'Madera seca'],
     },
-    imagen: '',
+    imagen: 'images/assad-clasico.jpeg',
     disponible: true,
   },
   {
@@ -100,7 +100,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Dátiles', 'Praliné', 'Nardos'],
       fondo: ['Vainilla', 'Haba tonka', 'Benjuí'],
     },
-    imagen: '',
+    imagen: 'images/khamrah.jpeg',
     disponible: true,
   },
   {
@@ -117,7 +117,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Flor de azahar', 'Lirio'],
       fondo: ['Vainilla', 'Haba tonka', 'Ámbar'],
     },
-    imagen: '',
+    imagen: 'images/9pm-clasico.jpeg',
     disponible: true,
   },
   {
@@ -134,7 +134,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Acorde gourmand', 'Frutas tropicales'],
       fondo: ['Vainilla', 'Almizcle', 'Sándalo'],
     },
-    imagen: '',
+    imagen: 'images/yara-clasico.jpeg',
     disponible: true,
   },
   {
@@ -151,7 +151,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Jazmín', 'Heliotropo', 'Flor de azahar'],
       fondo: ['Vainilla', 'Cachemira', 'Almizcle'],
     },
-    imagen: '',
+    imagen: 'images/yara-tous.jpeg',
     disponible: true,
   },
   {
@@ -168,7 +168,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Nardos', 'Jazmín', 'Gardenia'],
       fondo: ['Vainilla', 'Sándalo', 'Almizcle blanco'],
     },
-    imagen: '',
+    imagen: 'images/fakhar-rose.jpeg',
     disponible: true,
   },
   {
@@ -185,7 +185,7 @@ export const PERFUMES: Perfume[] = [
       corazon: ['Notas acuáticas', 'Ciruela', 'Cardamomo'],
       fondo: ['Ámbar gris', 'Almizcle', 'Madera flotante'],
     },
-    imagen: '',
+    imagen: 'images/hawas-for-him.jpeg',
     disponible: true,
   },
 ];
