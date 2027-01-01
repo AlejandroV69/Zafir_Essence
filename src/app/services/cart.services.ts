@@ -2,7 +2,6 @@ import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { Perfume } from '../models/perfume.model';
 import { PerfumeService } from './perfume.services';
 
-
 export interface CartItem {
   perfume: Perfume;
   cantidad: number;
@@ -15,37 +14,38 @@ export class CartService {
   private readonly perfumeService = inject(PerfumeService);
   private readonly storageKey = 'zafir-cart';
 
-  // Estado del carrito y si el panel lateral está abierto
   readonly abierto = signal(false);
   readonly items = signal<CartItem[]>(this.cargarCarrito());
 
-  // Cantidad total de botellas (para el contador en el Header)
   readonly totalItems = computed(() =>
     this.items().reduce((suma, item) => suma + item.cantidad, 0)
   );
 
-  // Total en USD (Divisa o BCV según lo que eligió el cliente)
-  readonly totalPrecio = computed(() =>
+  readonly totalDivisa = computed(() =>
+    this.items().reduce((suma, item) => suma + item.perfume.precioUsd * item.cantidad, 0)
+  );
+
+  readonly totalBcv = computed(() =>
     this.items().reduce(
-      (suma, item) => suma + this.perfumeService.obtenerPrecio(item.perfume) * item.cantidad,
+      (suma, item) => suma + this.perfumeService.obtenerPrecioBcv(item.perfume) * item.cantidad,
       0
     )
   );
 
   constructor() {
-  effect(() => {
-    localStorage.setItem(this.storageKey, JSON.stringify(this.items()));
-  });
-}
-
-private cargarCarrito(): CartItem[] {
-  try {
-    const guardado = localStorage.getItem(this.storageKey);
-    return guardado ? JSON.parse(guardado) : [];
-  } catch {
-    return [];
+    effect(() => {
+      localStorage.setItem(this.storageKey, JSON.stringify(this.items()));
+    });
   }
-}
+
+  private cargarCarrito(): CartItem[] {
+    try {
+      const guardado = localStorage.getItem(this.storageKey);
+      return guardado ? JSON.parse(guardado) : [];
+    } catch {
+      return [];
+    }
+  }
 
   agregar(perfume: Perfume): void {
     this.items.update((lista) => {
@@ -57,10 +57,10 @@ private cargarCarrito(): CartItem[] {
       }
       return [...lista, { perfume, cantidad: 1 }];
     });
-    this.abierto.set(true); // abre el panel al agregar un perfume
+    this.abierto.set(true);
   }
 
-    cambiarCantidad(id: string, delta: number): void {
+  cambiarCantidad(id: string, delta: number): void {
     this.items.update((lista) =>
       lista
         .map((i) => (i.perfume.id === id ? { ...i, cantidad: i.cantidad + delta } : i))
@@ -81,10 +81,10 @@ private cargarCarrito(): CartItem[] {
   }
 
   generarUrlWhatsApp(telefono: string): string {
-    const modo = this.perfumeService.modoPrecio() === 'bcv' ? 'USD a tasa BCV' : 'USD Divisa';
     const lineas = this.items().map((item) => {
-      const precio = this.perfumeService.obtenerPrecio(item.perfume).toFixed(2);
-      return `• ${item.cantidad}x ${item.perfume.casa} ${item.perfume.nombre} ($${precio})`;
+      const divisa = (item.perfume.precioUsd * item.cantidad).toFixed(2);
+      const bcv = (this.perfumeService.obtenerPrecioBcv(item.perfume) * item.cantidad).toFixed(2);
+      return `• ${item.cantidad}x ${item.perfume.casa} ${item.perfume.nombre} ($${divisa} Divisa / $${bcv} BCV)`;
     });
 
     const mensaje = [
@@ -92,10 +92,10 @@ private cargarCarrito(): CartItem[] {
       '',
       ...lineas,
       '',
-      `Modalidad: ${modo}`,
-      `Total estimado: $${this.totalPrecio().toFixed(2)}`,
+      `Total Divisa: $${this.totalDivisa().toFixed(2)}`,
+      `Total BCV: $${this.totalBcv().toFixed(2)}`,
     ].join('\n');
 
     return `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
   }
-} 
+}

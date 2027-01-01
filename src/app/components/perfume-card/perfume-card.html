@@ -31,11 +31,24 @@
     <p class="card__meta">{{ perfume().familia }} · {{ perfume().ocasion }}</p>
 
     <div class="card__footer">
-      <span class="card__price">
-        ${{ perfumeService.obtenerPrecio(perfume()) | number: '1.2-2' }}
-        <small>{{ perfumeService.modoPrecio() === 'bcv' ? 'BCV' : 'Divisa' }}</small>
-      </span>
-      <button class="card__btn" (click)="cartService.agregar(perfume())">Pedir</button>
+      <div class="card__prices">
+        <div class="price-col">
+          <span class="price-col__label">Divisa</span>
+          <span class="price-col__value price-col__value--gold">
+            ${{ perfume().precioUsd | number: '1.2-2' }}
+          </span>
+        </div>
+        <div class="price-col price-col--bcv">
+          <span class="price-col__label">Tasa BCV</span>
+          <span class="price-col__value">
+            ${{ perfumeService.obtenerPrecioBcv(perfume()) | number: '1.2-2' }}
+          </span>
+        </div>
+      </div>
+
+      <button class="card__btn" (click)="cartService.agregar(perfume())">
+        Agregar al carrito
+      </button>
     </div>
   </div>
 </article>

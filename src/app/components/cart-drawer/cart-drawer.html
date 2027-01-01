@@ -5,7 +5,7 @@
     <header class="drawer__head">
       <div>
         <p class="label">Tu selección</p>
-        <h2 class="display drawer__title">Bolsa de pedido</h2>
+        <h2 class="display drawer__title">Tu carrito</h2>
       </div>
       <button class="drawer__close" (click)="cartService.togglePanel()">✕</button>
     </header>
@@ -17,7 +17,8 @@
             <p class="label">{{ item.perfume.casa }}</p>
             <p class="drawer__name">{{ item.perfume.nombre }}</p>
             <p class="drawer__price">
-              ${{ perfumeService.obtenerPrecio(item.perfume) * item.cantidad | number: '1.2-2' }}
+              ${{ item.perfume.precioUsd * item.cantidad | number: '1.2-2' }} Divisa ·
+              ${{ perfumeService.obtenerPrecioBcv(item.perfume) * item.cantidad | number: '1.2-2' }} BCV
             </p>
           </div>
 
@@ -33,17 +34,19 @@
           </div>
         </div>
       } @empty {
-        <p class="drawer__empty">Tu bolsa está vacía. Agrega una fragancia del catálogo.</p>
+        <p class="drawer__empty">Tu carrito está vacío. Agrega una fragancia del catálogo.</p>
       }
     </div>
 
     @if (cartService.items().length > 0) {
       <footer class="drawer__foot">
         <div class="drawer__total">
-          <span class="label">
-            Total ({{ perfumeService.modoPrecio() === 'bcv' ? 'BCV' : 'Divisa' }})
-          </span>
-          <strong class="display">${{ cartService.totalPrecio() | number: '1.2-2' }}</strong>
+          <span class="label">Total Divisa</span>
+          <strong class="display">${{ cartService.totalDivisa() | number: '1.2-2' }}</strong>
+        </div>
+        <div class="drawer__total">
+          <span class="label">Total BCV</span>
+          <span class="drawer__price">${{ cartService.totalBcv() | number: '1.2-2' }}</span>
         </div>
 
         <a
