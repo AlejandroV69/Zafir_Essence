@@ -7,7 +7,7 @@ import { Component } from '@angular/core';
 })
 export class Footer {
   readonly anio = new Date().getFullYear();
-  // 👇 Cambia por tu número real y tu usuario de Instagram
-  readonly whatsappUrl = 'https://wa.me/584120000000';
-  readonly instagramUrl = 'https://instagram.com/zafiressence';
+  
+ readonly whatsappUrl = 'https://wa.me/584143156352';
+  readonly instagramUrl = 'https://www.instagram.com/zafiressence.ve/';
 }
