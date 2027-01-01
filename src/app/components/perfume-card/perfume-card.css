@@ -20,7 +20,7 @@
   position: relative;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 45%, #faf7f2, #ebe3d5);
+  background: #ffffff;
   display: grid;
   place-items: center;
   padding: var(--space-3);
@@ -30,8 +30,7 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
-  filter: brightness(1.04) contrast(1.06);
-  mix-blend-mode: multiply;
+  filter: brightness(1.06) contrast(1.06);
   transition: transform 0.45s var(--ease);
 }
 
