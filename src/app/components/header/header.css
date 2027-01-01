@@ -29,9 +29,20 @@
 
 .header__brand {
   display: flex;
-  flex-direction: column;
   align-items: center;
+  gap: 0.65rem;
   line-height: 1;
+}
+
+.header__logo {
+  height: 36px;
+  width: auto;
+}
+
+.header__brand-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .header__brand-name {

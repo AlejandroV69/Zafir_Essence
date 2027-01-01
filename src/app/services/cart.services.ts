@@ -1,6 +1,7 @@
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, effect, inject, Injectable, signal } from '@angular/core';
 import { Perfume } from '../models/perfume.model';
 import { PerfumeService } from './perfume.services';
+
 
 export interface CartItem {
   perfume: Perfume;
@@ -12,10 +13,11 @@ export interface CartItem {
 })
 export class CartService {
   private readonly perfumeService = inject(PerfumeService);
+  private readonly storageKey = 'zafir-cart';
 
   // Estado del carrito y si el panel lateral está abierto
-  readonly items = signal<CartItem[]>([]);
   readonly abierto = signal(false);
+  readonly items = signal<CartItem[]>(this.cargarCarrito());
 
   // Cantidad total de botellas (para el contador en el Header)
   readonly totalItems = computed(() =>
@@ -30,6 +32,21 @@ export class CartService {
     )
   );
 
+  constructor() {
+  effect(() => {
+    localStorage.setItem(this.storageKey, JSON.stringify(this.items()));
+  });
+}
+
+private cargarCarrito(): CartItem[] {
+  try {
+    const guardado = localStorage.getItem(this.storageKey);
+    return guardado ? JSON.parse(guardado) : [];
+  } catch {
+    return [];
+  }
+}
+
   agregar(perfume: Perfume): void {
     this.items.update((lista) => {
       const existe = lista.find((i) => i.perfume.id === perfume.id);
@@ -41,6 +58,14 @@ export class CartService {
       return [...lista, { perfume, cantidad: 1 }];
     });
     this.abierto.set(true); // abre el panel al agregar un perfume
+  }
+
+    cambiarCantidad(id: string, delta: number): void {
+    this.items.update((lista) =>
+      lista
+        .map((i) => (i.perfume.id === id ? { ...i, cantidad: i.cantidad + delta } : i))
+        .filter((i) => i.cantidad > 0)
+    );
   }
 
   quitar(id: string): void {

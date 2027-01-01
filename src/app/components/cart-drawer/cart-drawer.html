@@ -15,14 +15,22 @@
         <div class="drawer__item">
           <div>
             <p class="label">{{ item.perfume.casa }}</p>
-            <p class="drawer__name">{{ item.perfume.nombre }} × {{ item.cantidad }}</p>
+            <p class="drawer__name">{{ item.perfume.nombre }}</p>
             <p class="drawer__price">
               ${{ perfumeService.obtenerPrecio(item.perfume) * item.cantidad | number: '1.2-2' }}
             </p>
           </div>
-          <button class="drawer__remove" (click)="cartService.quitar(item.perfume.id)">
-            Quitar
-          </button>
+
+          <div class="drawer__controls">
+            <div class="qty">
+              <button class="qty__btn" (click)="cartService.cambiarCantidad(item.perfume.id, -1)">−</button>
+              <span class="qty__num">{{ item.cantidad }}</span>
+              <button class="qty__btn" (click)="cartService.cambiarCantidad(item.perfume.id, 1)">+</button>
+            </div>
+            <button class="drawer__remove" (click)="cartService.quitar(item.perfume.id)">
+              Quitar
+            </button>
+          </div>
         </div>
       } @empty {
         <p class="drawer__empty">Tu bolsa está vacía. Agrega una fragancia del catálogo.</p>

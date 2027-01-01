@@ -20,3 +20,43 @@
   font-size: var(--text-label);
   border: 1px solid var(--linea);
 }
+
+.wa-float {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.15rem;
+  background: var(--zafiro-900);
+  border: 1px solid var(--oro);
+  color: var(--oro);
+  font-size: var(--text-label);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.wa-float svg {
+  width: 20px;
+  height: 20px;
+}
+
+.wa-float:hover {
+  background: var(--oro);
+  color: var(--zafiro-950);
+  transform: translateY(-3px);
+}
+
+@media (max-width: 768px) {
+  .wa-float {
+    padding: 0.85rem;
+    border-radius: 50%;
+  }
+  .wa-float__text {
+    display: none; /* en celular solo el ícono para no tapar el catálogo */
+  }
+}
